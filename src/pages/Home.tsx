@@ -1,30 +1,11 @@
 import { useQueries } from '@tanstack/react-query';
 import type { Population } from '../api/population';
-import getPopulation from '../api/population';
 import { LOCATIONS } from '../constants/locations';
-//장소 정보 파라미터
-function calculateNonResidentPopulation(population: Population) {
-  const rate = Number(population.NON_RESNT_PPLTN_RATE);
-  const minPopulation = Math.round((Number(population.AREA_PPLTN_MIN) * rate) / 100);
-  const maxPopulation = Math.round((Number(population.AREA_PPLTN_MAX) * rate) / 100);
+import getPopulation from '../api/population';
+import PopulationCard from '../components/PopulationCard';
+import calculateNonResidentPopulation from '../utils/calculateNonResidentPopulation';
 
-  return { minPopulation, maxPopulation };
-}
-//장소 정보 props
-function PopulationCard({ population, rank }: { population: Population; rank: number }) {
-  const { minPopulation, maxPopulation } = calculateNonResidentPopulation(population);
-
-  return (
-    <>
-      <p>{rank}위</p>
-      <p>{population.AREA_NM}</p>
-      <p>{population.AREA_CONGEST_LVL}</p>
-      <p>
-        {minPopulation.toLocaleString()}명 ~ {maxPopulation.toLocaleString()}명
-      </p>
-    </>
-  );
-}
+const RANKING_LIMIT = 20;
 
 export default function Home() {
   const results = useQueries({
@@ -65,7 +46,7 @@ export default function Home() {
     <>
       <h1>실시간 랭킹</h1>
       <p>{populations[0].PPLTN_TIME}기준</p>
-      {populations.map((population, index) => (
+      {populations.slice(0, RANKING_LIMIT).map((population, index) => (
         <PopulationCard key={population.AREA_NM} population={population} rank={index + 1} />
       ))}
     </>
