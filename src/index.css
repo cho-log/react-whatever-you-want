@@ -1,0 +1,248 @@
+/* 공통 */
+:root {
+  --blue: #2856cc;
+  --muted: #52637b;
+  --line: #dfe6ef;
+  background: #f4f7fb;
+  color: #18263d;
+  font-family:
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.app :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.page-title {
+  margin: 32px 0 18px;
+  font-size: clamp(26px, 4vw, 32px);
+  letter-spacing: -0.04em;
+}
+
+.logo {
+  margin: 12px 0 24px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.updated-at {
+  margin: -12px 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.message {
+  margin: 24px 0;
+  padding: 28px 16px;
+  background: white;
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* 내비게이션 */
+.navbar {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #e4ebf6;
+}
+
+.nav-link {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--blue);
+}
+
+.nav-link[aria-current='page'] {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 2px 6px #183f9226;
+}
+
+/* 홈과 검색 결과에서 공통으로 쓰는 카드 */
+.population-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name congestion'
+    'count count';
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.population-card p {
+  margin: 0;
+}
+
+.place-name {
+  grid-area: name;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.congestion {
+  grid-area: congestion;
+  padding: 4px 10px;
+  background: #edf2fa;
+  color: #405371;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.population-count {
+  grid-area: count;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* 순위가 있는 홈 카드 */
+.ranking-list {
+  display: grid;
+  gap: 10px;
+}
+
+.ranking-list .population-card {
+  grid-template-columns: 48px minmax(0, 1fr) auto auto;
+  grid-template-areas: 'rank name congestion count';
+  margin: 0;
+  padding: 16px;
+}
+
+.ranking-list .place-name {
+  font-size: 17px;
+}
+
+.rank {
+  grid-area: rank;
+  padding: 9px 0;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.rank-top {
+  background: #e6eeff;
+  color: var(--blue);
+}
+
+/* 검색창과 자동완성 */
+.search-input,
+.search-results-button {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+}
+
+.search-input {
+  padding: 15px 18px;
+  border: 1px solid #aab8cd;
+  border-radius: 14px;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-results {
+  margin: 10px 0 0;
+  padding: 0;
+  max-height: min(45vh, 360px);
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px #172c520d;
+}
+
+.search-results:empty {
+  display: none;
+}
+.search-results li + li {
+  border-top: 1px solid var(--line);
+}
+
+.search-results-button {
+  display: block;
+  padding: 14px 18px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-results-button:hover,
+.app .search-results-button:focus-visible {
+  color: var(--blue);
+  background: #eaf1ff;
+  outline-offset: -3px;
+}
+
+@media (max-width: 660px) {
+  .app {
+    padding: 16px 14px 48px;
+  }
+
+  .ranking-list .population-card {
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-areas:
+      'rank name congestion'
+      'rank count count';
+    gap: 5px 10px;
+    padding: 14px 10px;
+  }
+
+  .population-count {
+    font-size: 14px;
+  }
+  .congestion {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+}
